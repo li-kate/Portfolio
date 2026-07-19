@@ -3,12 +3,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectsContainer = document.getElementById('projects');
   const projectsData = [
   {
-    "title": "VIP - Unlocking and Analyzing Historical Texts",
+    "title": "Detecting Emerging Euphemisms",
+    "image": "images/emerging_euphemisms.png",
+    "alt": "Emerging-Euphemisms",
+    "skills": ["Natural Language Processing", "Python", "Data Science", "Machine Learning"],
+    "description": [
+      "Euphemism discovery pipeline using BERT-based semantic embeddings and FAISS approximate nearest-neighbor search",
+      "Retrieves candidate euphemisms from large-scale corpora through contextual similarity matching, enabling semantic discovery beyond keyword-based methods" 
+    ],
+    "links": [
+    ],
+    "categories": ["data-science"]
+  },
+  {
+    "title": "Analyzing Early Modern English Orthography",
     "image": "images/VIP-Historical-Texts.png",
     "alt": "VIP-Historical-Texts",
-    "skills": ["Natural Language Processing", "Python", "Data Science", "AI", "Machine Learning"],
+    "skills": ["Natural Language Processing", "Python", "Data Science", "Machine Learning"],
     "description": [
-      "Analyzing Early Modern English Orthography", 
+      `Created NLP pipelines to process 65K+ OCR-derived historical documents`, 
+      `Implemented spelling-variant detection algorithms (edit distance, character n-grams, cosine similarity) to cluster orthographic variants and analyze linguistic evolution across Early Modern English corpora`
     ],
     "links": [
       {
@@ -19,18 +33,38 @@ document.addEventListener('DOMContentLoaded', () => {
     "categories": ["data-science"]
   },
   {
-    "title": "NO-HEAT Haq-athon Website",
-    "image": "images/haq-athon.png",
-    "alt": "NO-HEAT Haq-athon Website",
-    "skills": ["React", "Python", "OpenLayers", "TypeScript"],
+    "title": "NO-HEAT Cool Routes App",
+    "image": "images/cool-routes.png",
+    "alt": "NO-HEAT Cool Routes App",
+    "skills": ["React", "Python", "OpenLayers", "TypeScript", "Capacitor"],
     "description": [
-      "Interactive website with data used to calibrate an urban microclimate model",
-      "Performed data analysis and visualization", 
+      "Web and mobile apps with a routing system that incorporates greenery and perceived heat into navigation for active transportation",
     ],
     "links": [
       {
-        "label": "View Website",
-        "url": "https://haq-athon.vercel.app/"
+        "label": "View Web App",
+        "url": "https://geo.gatech.edu/coolroutes"
+      },
+      {
+        "label": "View Mobile Apps and Learn More",
+        "url": "https://geo.gatech.edu/coolroutes/about"
+      }
+    ],
+    "categories": ["mobile-web-apps"]
+  },
+  {
+    "title": "NO-HEAT HAQathon Web App",
+    "image": "images/haq-athon.png",
+    "alt": "NO-HEAT HAQathon Website",
+    "skills": ["React", "Python", "OpenLayers", "TypeScript"],
+    "description": [
+      "Interactive web app with data used to calibrate an urban microclimate model",
+      `Tackled the <a href="https://en.wikipedia.org/wiki/Map_matching" target="_blank" style="text-decoration: underline !important;">map-matching</a> problem for walking and biking` 
+    ],
+    "links": [
+      {
+        "label": "View Web App",
+        "url": "https://geo.gatech.edu/haqathon"
       },
       {
         "label": "Learn about the Research",
@@ -63,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "alt": "2340 Mytherium Screenshot",
     "skills": ["HTML", "CSS", "JavaScript", "Bootstrap", "Django", "Python", "SQL"],
     "description": [
-      "A web application where users can collect, trade, and manage mythical creatures from across the world.", 
+      "A web application where users can collect, trade, and manage mythical creatures from across the world", 
     ],
     "links": [
       {
@@ -99,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "alt": "2340 Movie Store Screenshot",
     "skills": ["HTML", "CSS", "JavaScript", "Bootstrap", "Django", "Python"],
     "description": [
-      "A web application using Django that enables users to access information about movies and place orders to purchase them."
+      "A web application using Django that enables users to access information about movies and place orders to purchase them"
     ],
     "links": [
       {
@@ -262,16 +296,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderProjects() {
-    projectsContainer.innerHTML = ''; // Clear current projects
+    projectsContainer.innerHTML = '';
     projectsData.forEach(proj => {
-      // Add a CSS class for each category so filtering can work with .classList.contains
       const categoriesClass = proj.categories.join(' ');
 
       const skillsStr = proj.skills.join(', ');
       const descItems = proj.description.map(item => `<li>${item}</li>`).join('');
-      const linksHtml = proj.links.map(link => 
-        `<a href="${link.url}" target="_blank" class="view-project-button">${link.label}</a>`
-      ).join(' ');
+      const linksHtml = proj.links.length
+        ? `<div class="project-buttons">${proj.links.map(link =>
+            `<a href="${link.url}" target="_blank" class="view-project-button">${link.label}</a>`
+          ).join(' ')}</div>`
+        : '';
 
       const html = `
         <div class="project ${categoriesClass}">
@@ -294,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const projects = document.querySelectorAll('.project');
     projects.forEach((project) => {
       const shouldDisplay = category === 'all' || project.classList.contains(category);
-      project.style.display = shouldDisplay ? 'block' : 'none';
+      project.style.display = shouldDisplay ? 'flex' : 'none';
     });
   }
 

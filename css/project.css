@@ -97,33 +97,34 @@ h1 {
 .project {
     margin: 20px auto;
     max-width: 1000px;
-    overflow: hidden;
     background: #fff;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    display: none; 
+    display: none;
+    align-items: stretch;
 }
 
 .project-image {
     width: 50%;
-    float: left;
+    flex-shrink: 0;
     position: relative;
 }
 
 .project-image img {
     width: 100%;
-    height: auto;
+    height: 100%;
     border-radius: 10px 0 0 10px;
-    object-fit: cover; 
+    object-fit: cover;
     display: block;
 }
 
 .project-description {
     width: 50%;
-    float: left;
     padding: 20px;
     box-sizing: border-box;
     text-align: left;
+    display: flex;
+    flex-direction: column;
 }
 
 .project-description h3 {
@@ -149,6 +150,11 @@ h1 {
     margin-top: 5px;
 }
 
+.project-buttons {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
 .view-project-button {
     display: inline-block;
     padding: 10px 20px;
@@ -165,9 +171,12 @@ h1 {
 }
 
 @media (max-width: 768px) {
+    .project {
+        flex-direction: column;
+    }
+
     .project-image,
     .project-description {
-        float: none;
         width: 100%;
     }
 
